@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div style="text-align: center; padding: 50px;">
+    <h2>🚚 Bienvenido al Sistema de Transportes</h2>
+    <p>Selecciona una opción del menú para comenzar</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 600px; margin: 40px auto;">
+        <div style="border: 2px solid #007bff; padding: 20px; border-radius: 10px;">
+            <h3>🚗 Vehículos</h3>
+            <p>Gestiona tu flota</p>
+            <a href="/vehiculos" style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;">Ver Vehículos</a>
+        </div>
+        
+        <div style="border: 2px solid #28a745; padding: 20px; border-radius: 10px;">
+            <h3>🏷️ Tipos</h3>
+            <p>Categorías de vehículos</p>
+            <a href="/tipos_vehiculo" style="display: inline-block; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">Ver Tipos</a>
+        </div>
+        
+        <div style="border: 2px solid #ffc107; padding: 20px; border-radius: 10px;">
+            <h3>✅ Estados</h3>
+            <p>Estados de viaje</p>
+            <a href="/estados_viaje" style="display: inline-block; padding: 10px 20px; background: #ffc107; color: white; text-decoration: none; border-radius: 5px;">Ver Estados</a>
+        </div>
+        
+        <div style="border: 2px solid #dc3545; padding: 20px; border-radius: 10px;">
+            <h3>📍 Viajes</h3>
+            <p>Gestiona los viajes</p>
+            <a href="/viajes" style="display: inline-block; padding: 10px 20px; background: #dc3545; color: white; text-decoration: none; border-radius: 5px;">Ver Viajes</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

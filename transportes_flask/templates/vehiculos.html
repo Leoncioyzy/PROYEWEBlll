@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>🚗 Vehículos</h2>
+<a href="{{ url_for('vehiculos_nuevo') }}" style="display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;">➕ Nuevo Vehículo</a>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f8f9fa;">
+            <th>ID</th>
+            <th>Matrícula</th>
+            <th>Tipo</th>
+            <th>Capacidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if vehiculos %}
+            {% for v in vehiculos %}
+            <tr>
+                <td>{{ v[0] }}</td>
+                <td><strong>{{ v[1] }}</strong></td>
+                <td>{{ v[2] }}</td>
+                <td>{{ v[3] }} kg</td>
+                <td>
+                    <a href="{{ url_for('vehiculos_editar', id=v[0]) }}" style="color: #ffc107; text-decoration: none;">✏️ Editar</a>
+                    |
+                    <a href="{{ url_for('vehiculos_eliminar', id=v[0]) }}" 
+                       style="color: #dc3545; text-decoration: none;"
+                       onclick="return confirm('¿Estás seguro de eliminar este vehículo?')">❌ Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center;">No hay vehículos registrados</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

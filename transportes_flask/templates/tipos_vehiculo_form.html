@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>🏷️ {{ 'Editar' if tipo else 'Nuevo' }} Tipo de Vehículo</h2>
+
+<form method="POST" action="{{ url_for('tipos_actualizar', id=tipo[0]) if tipo else url_for('tipos_guardar') }}" style="max-width: 500px;">
+    <div style="margin-bottom: 15px;">
+        <label for="nombre" style="display: block; margin-bottom: 5px;">Nombre del Tipo:</label>
+        <input type="text" 
+               id="nombre" 
+               name="nombre" 
+               value="{{ tipo[1] if tipo else '' }}"
+               required
+               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button type="submit" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            ✅ Guardar
+        </button>
+        <a href="/tipos_vehiculo" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px;">
+            ❌ Cancelar
+        </a>
+    </div>
+</form>
+{% endblock %}

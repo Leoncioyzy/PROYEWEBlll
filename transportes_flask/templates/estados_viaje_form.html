@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>✅ {{ 'Editar' if estado else 'Nuevo' }} Estado de Viaje</h2>
+
+<form method="POST" action="{{ url_for('estados_actualizar', id=estado[0]) if estado else url_for('estados_guardar') }}" style="max-width: 500px;">
+    <div style="margin-bottom: 15px;">
+        <label for="nombre" style="display: block; margin-bottom: 5px;">Nombre del Estado:</label>
+        <input type="text" 
+               id="nombre" 
+               name="nombre" 
+               value="{{ estado[1] if estado else '' }}"
+               required
+               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button type="submit" style="padding: 10px 20px; background: #ffc107; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            ✅ Guardar
+        </button>
+        <a href="/estados_viaje" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px;">
+            ❌ Cancelar
+        </a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="container">
+    <h2>➕ Nuevo Viaje</h2>
+
+    <form method="POST" action="{{ url_for('viajes_guardar') }}">
+
+        <label>Vehículo</label>
+        <select name="vehiculo_id" required>
+            <option value="">Seleccione vehículo</option>
+            {% for v in vehiculos %}
+                <option value="{{ v[0] }}">{{ v[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Origen</label>
+        <input type="text" name="origen" required>
+
+        <label>Destino</label>
+        <input type="text" name="destino" required>
+
+        <label>Fecha</label>
+        <input type="datetime-local" name="fecha" required>
+
+        <label>Estado</label>
+        <select name="estado_id" required>
+            <option value="">Seleccione estado</option>
+            {% for e in estados %}
+                <option value="{{ e[0] }}">{{ e[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <button class="btn btn-nuevo" type="submit">Guardar Viaje</button>
+        <a class="btn btn-volver" href="{{ url_for('viajes_lista') }}">Ver lista</a>
+
+    </form>
+</div>
+{% endblock %}

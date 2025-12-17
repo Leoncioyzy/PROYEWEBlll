@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>📋 Estados de Viaje</h2>
+
+{% if estados %}
+    {% for estado in estados %}
+        <div style="margin-bottom: 25px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+            
+            <h3 style="margin-bottom: 10px;">
+                🟢 {{ estado.nombre }}
+            </h3>
+
+            {% if estado.viajes %}
+                <ul style="list-style: none; padding-left: 0;">
+                    {% for viaje in estado.viajes %}
+                        <li style="padding: 6px 0;">
+                            🚍 <strong>Viaje {{ viaje[0] }}</strong> |
+                            {{ viaje[1] }} → {{ viaje[2] }} |
+                            <em>{{ estado.nombre }}</em>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p style="color: #888;">No hay viajes en este estado</p>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No hay estados registrados</p>
+{% endif %}
+
+{% endblock %}

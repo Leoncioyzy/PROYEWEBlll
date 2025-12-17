@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>🏷️ Tipos de Vehículo</h2>
+<a href="{{ url_for('tipos_nuevo') }}" style="display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">➕ Nuevo Tipo</a>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f8f9fa;">
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if tipos %}
+            {% for tipo in tipos %}
+            <tr>
+                <td>{{ tipo[0] }}</td>
+                <td><strong>{{ tipo[1] }}</strong></td>
+                <td>
+                    <a href="{{ url_for('tipos_editar', id=tipo[0]) }}" style="color: #ffc107; text-decoration: none;">✏️ Editar</a>
+                    |
+                    <a href="{{ url_for('tipos_eliminar', id=tipo[0]) }}" 
+                       style="color: #dc3545; text-decoration: none;"
+                       onclick="return confirm('¿Estás seguro de eliminar este tipo?')">❌ Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="3" style="text-align: center;">No hay tipos registrados</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

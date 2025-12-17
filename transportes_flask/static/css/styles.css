@@ -1,0 +1,174 @@
+/* ===== RESET BÁSICO ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== FONDO ===== */
+body {
+    background: #f4f6f9;
+    padding: 40px;
+}
+
+/* ===== CONTENEDOR ===== */
+.container {
+    background: white;
+    max-width: 900px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+/* ===== BOTONES SUPERIORES ===== */
+.acciones-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Colores */
+.btn-nuevo {
+    background: #3498db;
+    color: white;
+}
+
+.btn-volver {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-eliminar {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Hover */
+.btn:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
+}
+
+/* ===== TABLA ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead {
+    background: #2c3e50;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+tbody tr:hover {
+    background: #eaf2f8;
+}
+
+/* ===== ACCIONES ===== */
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* ===== FORMULARIOS ===== */
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 1000;
+}
+
+main {
+    margin-top: 140px; /* espacio para el header */
+    position: relative;
+    z-index: 1;
+}
+
+/* FORZAR interacción */
+select, option, input, button, form {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto !important;
+}
+/* ===== EMERGENCIA TOTAL ===== */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* MATAR CUALQUIER OVERLAY */
+* {
+    pointer-events: auto !important;
+}
+
+/* HEADER NORMAL */
+header {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* MAIN ENCIMA DE TODO */
+main {
+    position: relative !important;
+    z-index: 9999 !important;
+    padding-top: 20px;
+}
+
+/* FORMULARIOS */
+form {
+    position: relative !important;
+    z-index: 99999 !important;
+}
+
+/* INPUTS */
+input, select, option, button {
+    position: relative !important;
+    z-index: 999999 !important;
+}
